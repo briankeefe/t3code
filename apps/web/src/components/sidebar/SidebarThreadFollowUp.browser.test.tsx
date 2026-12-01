@@ -1,6 +1,7 @@
 import { expect, it, vi } from "vite-plus/test";
 import type { ComponentProps } from "react";
 import type * as Session from "../../state/session";
+import { DEFAULT_SIDEBAR_ROW_LAYOUT } from "@t3tools/client-runtime/thread-row-layout";
 import "~/index.css";
 
 import { render } from "../../../test/render";
@@ -22,6 +23,7 @@ it.each(["card", "slim", "folder", "folder-multiline"] as const)(
     const props: ComponentProps<typeof SortableThreadRow> = {
       thread,
       variant,
+      layout: DEFAULT_SIDEBAR_ROW_LAYOUT,
       variantAction: "settle",
       settlementSupported: true,
       snoozeSupported: true,

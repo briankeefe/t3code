@@ -79,15 +79,15 @@ export function BackgroundQuestionsPanel({
                   value={record?.id ?? ""}
                   onChange={(event) => questions.select(event.target.value)}
                 >
-                  <option value="">{gt("New topic")}</option>
+                  <option value="">{gt`New topic`}</option>
                   {questions.records.map((entry) => (
                     <option key={entry.id} value={entry.id}>
                       {entry.kind === "pulse"
-                        ? gt("Pulse: {question}", {
+                        ? gt`Pulse: ${{
                             question:
-                              entry.turns[0]?.question.slice(0, 100) || gt("Background question"),
-                          })
-                        : entry.turns[0]?.question.slice(0, 100) || gt("Background question")}
+                              entry.turns[0]?.question.slice(0, 100) || gt`Background question`,
+                          }}`
+                        : entry.turns[0]?.question.slice(0, 100) || gt`Background question`}
                     </option>
                   ))}
                 </select>
@@ -133,11 +133,11 @@ function BackgroundTopic({
       {record?.turns.map((turn, index) => (
         <section
           key={turn.createdAt}
-          aria-label={gt("Background answer {number}", { number: index + 1 })}
+          aria-label={gt`Background answer ${{ number: index + 1 }}`}
           className="space-y-2 border-t pt-3"
         >
           <h3 className="whitespace-pre-wrap text-sm font-medium">
-            {record.kind === "pulse" ? gt("Agent pulse") : turn.question}
+            {record.kind === "pulse" ? gt`Agent pulse` : turn.question}
           </h3>
           <p role="status" className="text-xs text-muted-foreground">
             {turn.status}
@@ -145,7 +145,7 @@ function BackgroundTopic({
           {record.kind !== "pulse" || !record.report ? (
             <div className="whitespace-pre-wrap break-words text-sm">
               {turn.answer ||
-                (turn.status === "running" ? gt("Waiting for answer…") : gt("No answer returned."))}
+                (turn.status === "running" ? gt`Waiting for answer…` : gt`No answer returned.`)}
             </div>
           ) : null}
           {turn.error ? (
@@ -156,7 +156,7 @@ function BackgroundTopic({
         </section>
       ))}
       {record?.report ? (
-        <section aria-label={gt("Agent health report")} className="space-y-3">
+        <section aria-label={gt`Agent health report`} className="space-y-3">
           <dl className="space-y-2 text-sm">
             {(["phase", "progress", "momentum", "evidence", "risk", "next"] as const).map(
               (field) => (
@@ -178,7 +178,7 @@ function BackgroundTopic({
                 size="sm"
                 onClick={() => copyToClipboard(record.report?.steer ?? "", undefined)}
               >
-                {isCopied ? gt("Copied") : gt("Copy steer")}
+                {isCopied ? gt`Copied` : gt`Copy steer`}
               </Button>
               <p className="text-xs text-muted-foreground">
                 <T>Copy only. Review and send it yourself if needed.</T>
@@ -210,13 +210,13 @@ function BackgroundTopic({
         }}
       >
         <label htmlFor="background-question" className="text-sm font-medium">
-          {record?.kind === "btw" ? gt("Follow up on this topic") : gt("Ask a background question")}
+          {record?.kind === "btw" ? gt`Follow up on this topic` : gt`Ask a background question`}
         </label>
         <Textarea
           id="background-question"
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
-          placeholder={gt("Ask without interrupting the agent")}
+          placeholder={gt`Ask without interrupting the agent`}
         />
         <Button
           type="submit"

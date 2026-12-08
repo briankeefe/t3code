@@ -327,7 +327,7 @@ describe("chunked Markdown footnotes", () => {
         `Paragraph ${i}. ${"Lorem ipsum dolor sit amet, consectetur adipiscing elit. ".repeat(2)}`,
     );
     const text = [
-      "A footnote reference.[^1] Escaped \\[^1], code `[^1]`, [link](https://example.com/[^1]).",
+      "A footnote reference.[^1] Escaped \\[^1], code `[^1]`, [link](https://example.com/[^1]), HTML <?x [^1] ?><![CDATA[ [^1] ]]><!X [^1]>.",
       "",
       ...paragraphs.slice(0, 35).flatMap((p) => [p, ""]),
       "Second ref[^note] and repeat[^1].",
@@ -521,11 +521,23 @@ describe("chunked Markdown footnotes", () => {
     expect(splitMarkdown(text, 100).footnotes?.chunkRefs.flat() ?? []).toEqual(refs);
   });
 
+  // The preview renders these as paragraphs; plain Remark would open display math, so no parity check.
+  it("finds footnotes after a double-dollar opener whose closing line carries text", () => {
+    const filler = "filler paragraph text.\n\n".repeat(10);
+    const notes = "[^1]: note\n[^2]: hidden\n";
+    const inline = `${filler}$$x[^2]\ny$$ z[^1]\n\n${filler}${notes}`;
+    expect(splitMarkdown(inline, 100).footnotes?.chunkRefs.flat()).toEqual(["1"]);
+    const code = `${filler}$$x\n\n    [^2]\n\n$$ z\n\nSee[^1].\n\n${filler}${notes}`;
+    expect(splitMarkdown(code, 100).footnotes?.chunkRefs.flat()).toEqual(["1"]);
+  });
+
   it.each([
     ["dollar math", "Tickets cost $5[^1]-$10 and $x[^2]+y$.", ["1", "2"]],
     ["TeX math in prose", "See \\( x[^1] \\) and \\[ y[^2] \\].", ["1", "2"]],
     ["TeX math in a table", "| a | b |\n| --- | --- |\n| \\([^1]\\) | $[^2]$ |", ["1", "2"]],
     ["a table pipe inside dollars", "| a | b |\n| --- | --- |\n| $x|y|[^2]z$ |\n\nSee[^1].", ["1"]],
+    ["a self-closed double-dollar line", "$$ x[^1] $$\nthen[^2].", ["1", "2"]],
+    ["prose after an unclosed double-dollar line", "$$ x\n\nthen[^1] and[^2].", ["1", "2"]],
   ])("matches footnotes in %s when math rendering is off", (_name, body, refs) => {
     const filler = "filler paragraph text.\n\n".repeat(10);
     const text = `${filler}${body}\n\n${filler}[^1]: note\n[^2]: other\n`;

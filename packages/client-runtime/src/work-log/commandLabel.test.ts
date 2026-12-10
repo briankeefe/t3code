@@ -20,6 +20,9 @@ describe("commandProgramName", () => {
     ['cmd /s /c ""C:\\Program Files\\Git\\cmd\\git.exe" status"', "git.exe"],
     // one quoted pair cannot be told from an inline script: the first word is the program
     ['cmd /c "C:\\Python312\\python scripts\\build.bat"', "python"],
+    // cmd reads a payload attached to /c or /k
+    ['cmd /c"npm test"', "npm"],
+    ["cmd.exe /s /Kgit status", "git"],
     // POSIX shells read `\` as an escape, not a path separator
     ["bash -c 'my\\tool --version'", "mytool"],
     // fish option values: separate, attached, and long, before the script
@@ -29,6 +32,8 @@ describe("commandProgramName", () => {
     // Bash's `-O` takes a shopt name; zsh's is a flag
     ["bash -O extglob -c 'git status'", "git"],
     ["zsh -O -c 'git status'", "git"],
+    // zsh's `--emulate` takes the emulation mode as the next word
+    ["zsh --emulate sh -c 'git status'", "git"],
   ])("unwraps shell scripts without executing them: %s", (command, program) => {
     expect(commandProgramName(command)).toBe(program);
   });
@@ -155,12 +160,27 @@ describe("commandProgramName", () => {
 });
 
 describe("commandDisplayText with shell option terminators", () => {
-  it.each([['bash -eo pipefail -c "printf ok"', "printf ok"]])(
-    "shows %j as %j",
-    (input, expected) => {
-      expect(commandDisplayText(input)).toBe(expected);
-    },
-  );
+  it.each([
+    ['bash -eo pipefail -c "printf ok"', "printf ok"],
+    ["zsh --emulate sh -c 'printf ok'", "printf ok"],
+  ])("shows %j as %j", (input, expected) => {
+    expect(commandDisplayText(input)).toBe(expected);
+  });
+});
+
+describe("fish command payloads", () => {
+  it.each<[input: string, program: string | null, display?: string]>([
+    ["fish -c'git status'", "git", "git status"],
+    ["fish -lc'git status'", "git", "git status"],
+    ["fish --command='git status'", "git", "git status"],
+    ['fish -c"echo a\ngit status"', "echo", "echo a\ngit status"],
+    ["fish -dcomplete -c'git status'", "git", "git status"],
+    ["fish -c'git status' extra", "git"],
+    ["fish -c'echo a' -c'echo b'", "echo"],
+    ["fish --command=", null],
+  ])("labels and displays %j", (input, program, display = input) => {
+    expect([commandProgramName(input), commandDisplayText(input)]).toEqual([program, display]);
+  });
 });
 
 describe("commandDisplayText with redacted Codex commands", () => {
@@ -182,6 +202,7 @@ describe("commandDisplayText with Windows shell wrappers", () => {
       "Get-Date -Format 'yyyy-MM-dd HH:mm:ss'",
     ],
     ['cmd.exe /c "npm test"', "npm test"],
+    ['cmd.exe /c"npm test"', "npm test"],
     ["pwsh -NoProfile -Command -", "pwsh -NoProfile -Command -"],
   ])("shows %j as %j", (input, expected) => {
     expect(commandDisplayText(input)).toBe(expected);

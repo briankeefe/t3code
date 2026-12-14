@@ -8,6 +8,7 @@ import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@t3tools/client-runtime/sta
 import { normalizeThreadPullRequestKey } from "@t3tools/client-runtime/thread-pull-requests";
 import { useAtomValue } from "@effect/atom-react";
 import { usePullRequestStack } from "~/state/usePullRequestStack";
+import { pullRequestReferenceHostTarget } from "@t3tools/client-runtime/change-request-links";
 import { scopeProjectRef, scopeThreadRef } from "@t3tools/client-runtime/environment";
 import {
   executeAtomQuery,
@@ -156,7 +157,6 @@ import {
   mergeHeadPin,
   seenPullRequestHead,
   readableFailure,
-  pullRequestReferenceHostTarget,
   resolvePullRequestReferenceHost,
   resolvePullRequestPrimaryControl,
   resolvePullRequestViewerReview,
@@ -178,6 +178,7 @@ import { PullRequestChecksPopover } from "./PullRequestChecksPopover";
 import {
   PullRequestActorLabel,
   PullRequestMetaLine,
+  PullRequestReviewDecisionGlyph,
   PullRequestReviewOutcomeIcon,
   pullRequestChecksState,
   pullRequestChecksStatePresentation,
@@ -1715,6 +1716,7 @@ export function PullRequestDetailPanel({
           outcomes: reviewOutcomes,
         })
       : null;
+  const approvalAdvisory = detail?.viewerPermissions.approvalAdvisory === true;
 
   const checkoutControl =
     context === "page" ? (
@@ -1859,14 +1861,15 @@ export function PullRequestDetailPanel({
                   reference={reference}
                   pullRequestKey={pullRequestKey}
                   headSha={shownHeadSha}
-                  term={changeRequestTermKind(terminology)}
                   viewerReview={viewerReview}
                   reviewsReadAt={activityQuery.dataUpdatedAt}
                   emphasized={
+                    !approvalAdvisory &&
                     !stackOwnsMerge &&
                     primaryAction !== "merge" &&
                     primaryAction !== "enable-auto-merge"
                   }
+                  approvalAdvisory={approvalAdvisory}
                   onFinishReview={() => setOpenReviewRequest((count) => count + 1)}
                   onApproved={refreshDetail}
                 />
@@ -2291,7 +2294,9 @@ export function PullRequestDetailPanel({
                         ? "…"
                         : detail.commits.length.toLocaleString()}
                   </span>
-                  {approvalCount > 0 ? (
+                  {detail.reviewDecision ? (
+                    <PullRequestReviewDecisionGlyph decision={detail.reviewDecision} labeled />
+                  ) : approvalCount > 0 ? (
                     <span
                       className={cn(
                         "inline-flex items-center gap-1",

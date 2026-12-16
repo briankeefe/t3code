@@ -10,7 +10,7 @@ import {
   isClaudeUltrathinkPrompt,
 } from "@t3tools/shared/model";
 import { REASONING_EFFORT_OPTION_IDS } from "./state/threadExecution.ts";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 const REASONING_DESCRIPTOR_IDS: ReadonlySet<string> = new Set([
@@ -120,7 +120,7 @@ export function buildTraitsTriggerDisplay(
     modelSelection?: ModelSelection | null;
     reportedModelSelection?: ModelSelection | null | undefined;
   },
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): {
   label: string;
   /** "Fast" or "Ultrafast" when a speed option is on. */

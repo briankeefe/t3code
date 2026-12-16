@@ -69,7 +69,7 @@ export interface OmpAdapterV2Options {
 }
 
 interface ActiveTurn {
-  readonly input: ProviderAdapter.ProviderAdapterV2TurnInput;
+  readonly input: ProviderAdapter.ProviderAdapterTurnInput;
   providerTurn: OrchestrationV2ProviderTurn;
   readonly promptId: string;
   readonly events: OmpTurnEvents;
@@ -103,7 +103,7 @@ export const makeOmpAdapterV2 = Effect.fn("makeOmpAdapterV2")(function* (
   if (!args.ok) return yield* protocolError(args.message);
   const launchArgs = args.args;
 
-  return ProviderAdapter.ProviderAdapterV2.of({
+  return ProviderAdapter.ProviderAdapter.of({
     instanceId: options.instanceId,
     driver: OMP_PROVIDER,
     getCapabilities: Effect.fn("OmpAdapter.getCapabilities")(() =>
@@ -113,7 +113,7 @@ export const makeOmpAdapterV2 = Effect.fn("makeOmpAdapterV2")(function* (
       Effect.succeed(turnScopedSelectionTransition()),
     ),
     openSession: Effect.fn("OmpAdapter.openSession")(function* (
-      input: ProviderAdapter.ProviderAdapterV2OpenSessionInput,
+      input: ProviderAdapter.ProviderAdapterOpenSessionInput,
     ) {
       const scope = yield* Effect.scope;
       const cwd = input.runtimePolicy.cwd ?? host.paths.cwd;
@@ -205,10 +205,10 @@ export const makeOmpAdapterV2 = Effect.fn("makeOmpAdapterV2")(function* (
         lastError: null,
       };
       const queue = yield* Queue.unbounded<
-        ProviderAdapter.ProviderAdapterV2Event,
-        ProviderAdapter.ProviderAdapterV2Error | Cause.Done
+        ProviderAdapter.ProviderAdapterEvent,
+        ProviderAdapter.ProviderAdapterError | Cause.Done
       >();
-      const emit = (event: ProviderAdapter.ProviderAdapterV2Event) =>
+      const emit = (event: ProviderAdapter.ProviderAdapterEvent) =>
         Queue.offer(queue, event).pipe(Effect.asVoid);
       const permit = yield* Semaphore.make(1);
       let thread: OrchestrationV2ProviderThread | null = null;
@@ -348,8 +348,8 @@ export const makeOmpAdapterV2 = Effect.fn("makeOmpAdapterV2")(function* (
         wanted: OrchestrationV2ProviderThread,
         duringChange = false,
       ): Effect.fn.Return<
-        ProviderAdapter.ProviderAdapterV2ThreadSnapshot,
-        ProviderAdapter.ProviderAdapterV2Error
+        ProviderAdapter.ProviderAdapterThreadSnapshot,
+        ProviderAdapter.ProviderAdapterError
       > {
         if (!ensureHosted(wanted) || thread === null)
           return yield* protocolError("OMP snapshot requested for an unhosted thread");
@@ -738,7 +738,7 @@ export const makeOmpAdapterV2 = Effect.fn("makeOmpAdapterV2")(function* (
         }
       }, permit.withPermits(1));
       const register = Effect.fn("OmpAdapter.ensureThread")(function* (
-        threadInput: ProviderAdapter.ProviderAdapterV2EnsureThreadInput,
+        threadInput: ProviderAdapter.ProviderAdapterEnsureThreadInput,
         publish = true,
       ) {
         if (threadInput.runtimePolicy.runtimeMode !== input.runtimePolicy.runtimeMode)
@@ -860,7 +860,7 @@ export const makeOmpAdapterV2 = Effect.fn("makeOmpAdapterV2")(function* (
         }
         return { message, ...(images.length ? { images } : {}) };
       });
-      const runtime: ProviderAdapter.ProviderAdapterV2SessionRuntime = {
+      const runtime: ProviderAdapter.ProviderAdapterSessionRuntime = {
         instanceId: options.instanceId,
         driver: OMP_PROVIDER,
         providerSessionId: input.providerSessionId,

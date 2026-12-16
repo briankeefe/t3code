@@ -24,11 +24,11 @@ interface Pending {
 export function makeOmpUi(options: {
   readonly ids: IdAllocator.IdAllocatorV2["Service"];
   readonly connection: OmpRpcConnection;
-  readonly input: ProviderAdapter.ProviderAdapterV2OpenSessionInput;
+  readonly input: ProviderAdapter.ProviderAdapterOpenSessionInput;
   readonly emit: OmpEmit;
   readonly thread: () => OrchestrationV2ProviderThread | null;
   readonly active: () => {
-    readonly input: ProviderAdapter.ProviderAdapterV2TurnInput;
+    readonly input: ProviderAdapter.ProviderAdapterTurnInput;
     readonly providerTurn: { readonly id: OrchestrationV2RuntimeRequest["providerTurnId"] };
     readonly events: { readonly ordinal: (id: string) => number };
   } | null;
@@ -40,7 +40,7 @@ export function makeOmpUi(options: {
   const resolve = Effect.fnUntraced(function* (
     entry: Pending,
     status: "resolved" | "cancelled" | "expired",
-    response?: ProviderAdapter.ProviderAdapterV2RuntimeRequestResponseInput,
+    response?: ProviderAdapter.ProviderAdapterRuntimeRequestResponseInput,
   ) {
     const now = yield* DateTime.now;
     pending.delete(entry.request.id);
@@ -206,7 +206,7 @@ export function makeOmpUi(options: {
       return true;
     }),
     respond: Effect.fn("OmpUi.respond")(function* (
-      response: ProviderAdapter.ProviderAdapterV2RuntimeRequestResponseInput,
+      response: ProviderAdapter.ProviderAdapterRuntimeRequestResponseInput,
     ) {
       const entry = pending.get(response.requestId);
       if (entry === undefined)

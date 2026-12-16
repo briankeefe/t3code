@@ -65,17 +65,17 @@ export const makeOmpBackgroundQuestions = Effect.fn("OmpBackgroundQuestions.make
   function* (options: {
     readonly request: (
       frame: OmpRecord,
-    ) => Effect.Effect<unknown, ProviderAdapter.ProviderAdapterV2Error>;
-    readonly error: (detail: string, cause?: unknown) => ProviderAdapter.ProviderAdapterV2Error;
+    ) => Effect.Effect<unknown, ProviderAdapter.ProviderAdapterError>;
+    readonly error: (detail: string, cause?: unknown) => ProviderAdapter.ProviderAdapterError;
     readonly check: (
       thread: Parameters<
         ProviderAdapter.ProviderBackgroundQuestions["history"]
       >[0]["providerThread"],
-    ) => Effect.Effect<void, ProviderAdapter.ProviderAdapterV2Error>;
+    ) => Effect.Effect<void, ProviderAdapter.ProviderAdapterError>;
     readonly lock: <A, E, R>(effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E, R>;
   }) {
     const state = yield* SubscriptionRef.make<BackgroundQuestionSnapshot>({ records: [] });
-    let stopped = yield* Deferred.make<never, ProviderAdapter.ProviderAdapterV2Error>();
+    let stopped = yield* Deferred.make<never, ProviderAdapter.ProviderAdapterError>();
     let startingTopic: string | null | undefined;
     let uncertain = false;
     let ended = false;
@@ -293,16 +293,16 @@ export const makeOmpBackgroundQuestions = Effect.fn("OmpBackgroundQuestions.make
         stopped,
         options.error("OMP background conversation changed; reopen history"),
       );
-      stopped = yield* Deferred.make<never, ProviderAdapter.ProviderAdapterV2Error>();
+      stopped = yield* Deferred.make<never, ProviderAdapter.ProviderAdapterError>();
       yield* SubscriptionRef.set(state, { records: [] });
       uncertain = false;
       revision++;
     });
     const fail = Effect.fn("OmpBackgroundQuestions.fail")(function* (
-      error: ProviderAdapter.ProviderAdapterV2Error,
+      error: ProviderAdapter.ProviderAdapterError,
     ) {
       yield* Deferred.fail(stopped, error);
-      stopped = yield* Deferred.make<never, ProviderAdapter.ProviderAdapterV2Error>();
+      stopped = yield* Deferred.make<never, ProviderAdapter.ProviderAdapterError>();
     });
     return { api, handle, busy, running, close, reset, fail };
   },

@@ -47,7 +47,7 @@ it.effect.each(["live", "cold", "wrong-owner", "unsupported", "missing-native-id
               return { records: [] };
             }),
         },
-      } as unknown as ProviderAdapter.ProviderAdapterV2SessionRuntime;
+      } as unknown as ProviderAdapter.ProviderAdapterSessionRuntime;
       const services = Layer.mergeAll(
         IdAllocator.layer,
         Layer.mock(ThreadManagementService.ThreadManagementService)({

@@ -1,6 +1,10 @@
 import type { OrchestrationV2FollowUp } from "@t3tools/contracts";
 
 const STATUS = {
+  connecting: { label: "Connecting", color: "#ffffff", filled: false, manual: false },
+  reconnecting: { label: "Reconnecting", color: "#ffffff", filled: false, manual: false },
+  offline: { label: "Offline", color: "#ffffff", filled: false, manual: false },
+  action: { label: "Needs you", color: "#f7768e", filled: true, manual: false },
   preparing: { label: "Setting up", color: "#e0af68", filled: true, manual: false },
   working: { label: "Working", color: "#e0af68", filled: true, manual: false },
   waiting: { label: "Monitoring", color: "#ffffff", filled: true, manual: false },
@@ -35,6 +39,10 @@ export function resolveThreadStatusPresentation(
   if (
     status === "approval" ||
     status === "input" ||
+    status === "connecting" ||
+    status === "reconnecting" ||
+    status === "offline" ||
+    status === "action" ||
     status === "request" ||
     status === "limited" ||
     status === "failed"

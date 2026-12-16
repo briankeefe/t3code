@@ -3,7 +3,7 @@ import { ProviderInstanceId, ProviderSessionId, ThreadId } from "@t3tools/contra
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import {
   ProviderAdapterProtocolError,
-  type ProviderAdapterV2Event,
+  type ProviderAdapterEvent,
 } from "@t3tools/provider-core/server/ProviderAdapter";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
@@ -13,7 +13,7 @@ import type { OmpRpcConnection, OmpRpcError } from "./rpc.ts";
 import { makeOmpUi } from "./ui.ts";
 
 const setup = Effect.gen(function* () {
-  const emitted: ProviderAdapterV2Event[] = [];
+  const emitted: ProviderAdapterEvent[] = [];
   const sent: OmpRecord[] = [];
   const connection: OmpRpcConnection = {
     events: yield* Queue.unbounded<OmpRecord, OmpRpcError>(),

@@ -21,7 +21,7 @@ export const ompRef = (nativeId: string, strength: "strong" | "weak" = "strong")
   nativeId,
   strength,
 });
-export type OmpEmit = (event: ProviderAdapter.ProviderAdapterV2Event) => Effect.Effect<void>;
+export type OmpEmit = (event: ProviderAdapter.ProviderAdapterEvent) => Effect.Effect<void>;
 
 export interface OmpTurnEvents {
   readonly ordinal: (id: string) => number;
@@ -41,10 +41,10 @@ export interface OmpTurnEvents {
 }
 
 export type OmpTurnEventInput = Pick<
-  ProviderAdapter.ProviderAdapterV2TurnInput,
+  ProviderAdapter.ProviderAdapterTurnInput,
   "threadId" | "runId" | "rootNodeId" | "providerTurnOrdinal" | "modelSelection"
 > & {
-  readonly providerThread: Pick<ProviderAdapter.ProviderAdapterV2TurnInput["providerThread"], "id">;
+  readonly providerThread: Pick<ProviderAdapter.ProviderAdapterTurnInput["providerThread"], "id">;
 };
 
 interface StreamItem {

@@ -11,7 +11,7 @@ import {
   type OrchestrationV2TurnItem,
 } from "@t3tools/contracts";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import type { ProviderAdapterV2Event } from "@t3tools/provider-core/server/ProviderAdapter";
+import type { ProviderAdapterEvent } from "@t3tools/provider-core/server/ProviderAdapter";
 import { deriveBlockedOnThreadWait } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -43,7 +43,7 @@ describe("OMP native turn event translation", () => {
     () =>
       Effect.scoped(
         Effect.gen(function* () {
-          const events: ProviderAdapterV2Event[] = [];
+          const events: ProviderAdapterEvent[] = [];
           const emitter = makeOmpTurnEvents({
             input,
             providerTurn,
@@ -227,7 +227,7 @@ describe("OMP native turn event translation", () => {
   it.effect("keeps native subagent progress attached to its original run through completion", () =>
     Effect.scoped(
       Effect.gen(function* () {
-        const events: ProviderAdapterV2Event[] = [];
+        const events: ProviderAdapterEvent[] = [];
         const emitter = makeOmpTurnEvents({
           input,
           providerTurn,

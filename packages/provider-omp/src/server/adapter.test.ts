@@ -50,7 +50,7 @@ const layer = Layer.mergeAll(
 );
 const threadId = ThreadId.make("omp-regression-thread");
 const selection = { instanceId: ProviderInstanceId.make("omp"), model: "default" };
-const policy = ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
+const policy = ProviderAdapter.ProviderAdapterRuntimePolicy.make({
   runtimeMode: "full-access",
   interactionMode: "default",
   cwd: null,
@@ -58,7 +58,7 @@ const policy = ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
 
 const setup = Effect.fnUntraced(function* () {
   const nativeEvents = yield* Queue.unbounded<OmpRpcRecord, OmpRpcError>();
-  const emitted = yield* Queue.unbounded<ProviderAdapter.ProviderAdapterV2Event>();
+  const emitted = yield* Queue.unbounded<ProviderAdapter.ProviderAdapterEvent>();
   const frames: OmpRpcRecord[] = [];
   const replies = new Map<string, unknown>();
   const attachmentStarted = yield* Deferred.make<void>();
@@ -191,7 +191,7 @@ const setup = Effect.fnUntraced(function* () {
     thinking?: string,
   ) {
     const runId = RunId.make(`omp-regression-run-${ordinal}`);
-    const input: ProviderAdapter.ProviderAdapterV2TurnInput = {
+    const input: ProviderAdapter.ProviderAdapterTurnInput = {
       appThread: { ...appThread, id: target.appThreadId ?? threadId },
       threadId: target.appThreadId ?? threadId,
       runId,

@@ -24,12 +24,12 @@ import {
 import {
   makePiRecordingSpawner,
   PI_REPLAY_ANY,
-} from "../src/orchestration-v2/Adapters/PiAdapterV2.testkit.ts";
+} from "../src/orchestration-v2/Adapters/PiAdapter.testkit.ts";
 import * as OmpTestkit from "../src/orchestration-v2/Adapters/OmpAdapterV2.testkit.ts";
-import { ORCHESTRATOR_REPLAY_FIXTURES } from "../src/orchestration-v2/testkit/fixtures/index.ts";
-import { materializeFixtureInput } from "../src/orchestration-v2/testkit/fixtures/shared.ts";
-import { provideDeterministicTestRuntime } from "../src/orchestration-v2/testkit/DeterministicRuntime.ts";
-import { runOrchestratorV2ProviderReplayScenario } from "../src/orchestration-v2/testkit/ProviderReplayHarness.ts";
+import { ORCHESTRATOR_REPLAY_FIXTURES } from "../testkit/fixtures/index.ts";
+import { materializeFixtureInput } from "../testkit/fixtures/shared.ts";
+import { provideDeterministicTestRuntime } from "../testkit/DeterministicRuntime.ts";
+import { runOrchestratorV2ProviderReplayScenario } from "../testkit/ProviderReplayHarness.ts";
 
 const OMP = ProviderDriverKind.make("omp");
 const scenario = process.argv[process.argv.indexOf("--scenario") + 1];

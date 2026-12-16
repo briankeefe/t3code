@@ -1,13 +1,13 @@
 import type { OrchestrationV2FollowUp } from "@t3tools/contracts";
 import { resolveThreadStatusPresentation } from "@t3tools/client-runtime/state/thread-status-presentation";
-import type { SidebarThreadStatus } from "../Sidebar.logic";
+import type { ThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
 
 export function SidebarAgentStatus({
   status,
   unread,
   followUp,
 }: {
-  status: SidebarThreadStatus;
+  status: ThreadListStatus;
   unread: boolean;
   followUp?: OrchestrationV2FollowUp | null;
 }) {

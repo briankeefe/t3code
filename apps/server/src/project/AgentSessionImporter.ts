@@ -509,7 +509,11 @@ const make = Effect.gen(function* () {
                       ? []
                       : messageEvents({ threadId, index, message }),
                   );
-                  if (changed.length === 0 && stored.length === thread.messages.length) return true;
+                  if (changed.length === 0 && stored.length === thread.messages.length) {
+                    yield* persistRuntime;
+                    yield* runtimes.recordImportedTranscript({ threadId, source });
+                    return true;
+                  }
                   if (runs.length > 0) {
                     // Turns run here shift positions against a capped transcript window, so match
                     // by content: only a transcript message the thread lacks counts as skipped.
@@ -547,12 +551,12 @@ const make = Effect.gen(function* () {
                       })),
                     ),
                   });
+                  yield* persistRuntime;
+                  yield* runtimes.recordImportedTranscript({ threadId, source });
                   return true;
                 }),
               );
               if (current !== true) return current;
-              yield* persistRuntime;
-              yield* runtimes.recordImportedTranscript({ threadId, source });
               importedThreadIds.add(threadId);
               return null;
             }
@@ -723,6 +727,7 @@ const make = Effect.gen(function* () {
     const pendingThread = Effect.map(
       orchestrator.getThreadRecords(input.threadId, ["providerThreads", "runs"]),
       (records) =>
+        records.thread.deletedAt === null &&
         isNativeHistoryPending({
           historyOrigin: records.thread.historyOrigin,
           hasRun: records.runs.length > 0,

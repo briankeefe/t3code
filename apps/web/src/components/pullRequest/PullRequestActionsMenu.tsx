@@ -613,7 +613,7 @@ export function PullRequestActionsMenu({
                 <span>
                   {pendingAction === "delete-branch" ? gt`Deleting branch...` : gt`Delete branch`}
                 </span>
-                <span className="truncate text-xs text-muted-foreground">
+                <span dir="ltr" className="truncate text-xs text-muted-foreground">
                   {environmentConnected ? detail.headBranch : gt`Reconnect to delete this branch`}
                 </span>
               </span>

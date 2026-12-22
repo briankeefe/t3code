@@ -60,11 +60,9 @@ import * as ProviderSessionRuntime from "../persistence/ProviderSessionRuntime.t
 import * as AgentSessionScanner from "./AgentSessionScanner.ts";
 import * as ProjectService from "./ProjectService.ts";
 
-const isProjectionStoreThreadNotFoundError = Schema.is(
-  ProjectionStore.ProjectionStoreThreadNotFoundError,
-);
-
 const IMPORT_EVENT_PREFIX = "agent-session-import:v2";
+// Keeps each IN (?) query below SQLite's 32,766 bound-parameter limit.
+const THREAD_METADATA_BATCH_SIZE = 10_000;
 const CLAUDE_SESSION_ID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -230,24 +228,32 @@ const make = Effect.gen(function* () {
     const projectRuntimeIds = new Set<ThreadId>();
     // The thread's project owns its transcripts: a linked worktree import records the worktree as cwd.
     // A deleted thread's transcripts are not imported any more, so the scan reads them again.
-    const completedSources = (yield* Effect.forEach(runtimeRows, (runtime) => {
-      const imported = AgentSessionScanner.decodeImportedTranscriptPayload(
+    const importedRows = runtimeRows.flatMap((runtime) => {
+      const sources = AgentSessionScanner.decodeImportedTranscriptPayload(
         runtime.runtimePayload,
-      ).pipe(Option.flatMapNullishOr((payload) => payload.importedTranscripts));
-      if (Option.isNone(imported) || imported.value.length === 0) return Effect.succeed([]);
-      return orchestrator.getThreadRecords(runtime.threadId, []).pipe(
-        Effect.map(({ thread }) => {
-          if (thread.projectId !== input.projectId || thread.deletedAt !== null) return [];
-          projectRuntimeIds.add(runtime.threadId);
-          return imported.value;
-        }),
-        Effect.catch((cause) =>
-          isProjectionStoreThreadNotFoundError(cause.cause)
-            ? Effect.succeed([])
-            : Effect.fail(new AgentSessionScanError({ operation: "read-projects", cause })),
-        ),
+      ).pipe(
+        Option.flatMapNullishOr((payload) => payload.importedTranscripts),
+        Option.getOrElse(() => []),
       );
-    })).flat();
+      return sources.length === 0 ? [] : [{ threadId: runtime.threadId, sources }];
+    });
+    const completedSources: Array<(typeof importedRows)[number]["sources"][number]> = [];
+    for (let offset = 0; offset < importedRows.length; offset += THREAD_METADATA_BATCH_SIZE) {
+      const batch = importedRows.slice(offset, offset + THREAD_METADATA_BATCH_SIZE);
+      const threads = yield* orchestrator
+        .getThreadLinkMetadata(batch.map(({ threadId }) => threadId))
+        .pipe(
+          Effect.mapError(
+            (cause) => new AgentSessionScanError({ operation: "read-projects", cause }),
+          ),
+        );
+      for (const { threadId, sources } of batch) {
+        if (threads[threadId]?.projectId === input.projectId) {
+          projectRuntimeIds.add(threadId);
+          for (const source of sources) completedSources.push(source);
+        }
+      }
+    }
     const snapshotDirectory = path.join(config.stateDir, "herdr-omp-snapshots");
     const workingCopies = new Map<string, HerdrOmpWorkingCopy>();
     for (const runtime of runtimeRows) {

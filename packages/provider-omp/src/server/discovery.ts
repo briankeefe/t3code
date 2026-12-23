@@ -1,9 +1,9 @@
+import type { ModelCapabilities } from "@t3tools/contracts/model";
 import type {
-  ModelCapabilities,
   ServerProviderModel,
   ServerProviderSkill,
   ServerProviderSlashCommand,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/server";
 import { createModelCapabilities } from "@t3tools/shared/model";
 import * as Result from "effect/Result";
 

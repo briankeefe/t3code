@@ -5,7 +5,7 @@ import {
   type BackgroundQuestionInput,
   type BackgroundQuestionRecord,
   type BackgroundQuestionSnapshot,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/backgroundQuestions";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

@@ -1,4 +1,4 @@
-import type { OrchestrationV2FollowUp } from "@t3tools/contracts";
+import type { OrchestrationV2FollowUp } from "@t3tools/contracts/orchestrationV2";
 import { resolveThreadStatusPresentation } from "@t3tools/client-runtime/state/thread-status-presentation";
 import type { ThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
 

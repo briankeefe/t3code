@@ -1,7 +1,8 @@
 import { assert, it } from "@effect/vitest";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- This fixture observes native socket closure to prove HTTP cancellation.
 import * as NodeHttp from "node:http";
-import { EnvironmentId, ProviderInstanceId, ThreadId } from "@t3tools/contracts";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";

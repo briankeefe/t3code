@@ -1,4 +1,5 @@
-import type { ScopedThreadRef, ThreadLinkedPullRequest } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { ThreadLinkedPullRequest } from "@t3tools/contracts/threadPullRequest";
 import { NotebookPenIcon } from "lucide-react";
 import { useOpenLink } from "~/browser/useOpenLink";
 import { useOpenPrLink } from "~/lib/openPullRequestLink";

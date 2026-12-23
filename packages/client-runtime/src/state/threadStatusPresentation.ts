@@ -1,4 +1,4 @@
-import type { OrchestrationV2FollowUp } from "@t3tools/contracts";
+import type { OrchestrationV2FollowUp } from "@t3tools/contracts/orchestrationV2";
 
 const STATUS = {
   connecting: { label: "Connecting", color: "#ffffff", filled: false, manual: false },

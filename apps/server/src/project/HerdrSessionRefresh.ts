@@ -1,13 +1,11 @@
+import type { HerdrSessionReimport } from "@t3tools/contracts/agentSessions";
+import { CommandId, EventId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
-  CommandId,
-  EventId,
-  ThreadId,
   isOrchestrationV2WorkActive,
-  type HerdrSessionReimport,
   type OrchestrationV2AppThread,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ThreadProjection,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";

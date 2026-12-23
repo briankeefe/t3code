@@ -2,9 +2,8 @@ import type {
   BackgroundQuestionAskInput,
   BackgroundQuestionCancelInput,
   BackgroundQuestionRecord,
-  EnvironmentId,
-  ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/backgroundQuestions";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
 import { runAtomCommand, squashAtomCommandFailure, type AtomCommand } from "./runtime.ts";
 

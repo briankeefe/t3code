@@ -1,9 +1,6 @@
-import type {
-  ModelSelection,
-  ProviderDriverKind,
-  ProviderOptionChoice,
-  ProviderOptionDescriptor,
-} from "@t3tools/contracts";
+import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@t3tools/contracts/model";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentLabel,

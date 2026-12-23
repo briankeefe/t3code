@@ -3,7 +3,7 @@ import {
   PulseReport,
   type BackgroundQuestionRecord,
   type BackgroundQuestionSnapshot,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/backgroundQuestions";
 import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

@@ -1,11 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
-import {
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ProviderOptionDescriptor,
-  type ProviderOptionSelection,
-  type ServerProviderModel,
-} from "@t3tools/contracts";
+import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools/contracts/model";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProviderModel } from "@t3tools/contracts/server";
 import { getComposerProviderState, getComposerReasoningStep } from "./composerProviderState";
 import { buildTraitsTriggerDisplay } from "@t3tools/client-runtime/model-traits";
 import { formatModelSelectionEffort } from "@t3tools/client-runtime/state/thread-execution";

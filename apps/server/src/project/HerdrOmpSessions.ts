@@ -1,6 +1,7 @@
 import * as NodeUtil from "node:util";
 
-import { AgentSessionScanError, type ProviderInstanceId } from "@t3tools/contracts";
+import { AgentSessionScanError } from "@t3tools/contracts/agentSessions";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

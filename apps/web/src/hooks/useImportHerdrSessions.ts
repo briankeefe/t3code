@@ -3,7 +3,9 @@ import {
   settlePromise,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import type { HerdrSessionReimport, ScopedProjectRef, ThreadId } from "@t3tools/contracts";
+import type { HerdrSessionReimport } from "@t3tools/contracts/agentSessions";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@t3tools/contracts/environment";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { readLocalApi } from "../localApi";

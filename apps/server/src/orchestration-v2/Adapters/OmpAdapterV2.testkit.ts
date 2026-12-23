@@ -1,10 +1,10 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import { ProviderReplayTranscript } from "@t3tools/contracts/orchestrationV2";
 import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ResolvedProviderInstanceEnvironment,
-  ProviderReplayTranscript,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/providerInstance";
 import { OmpAdapterV2Driver } from "@t3tools/provider-omp/server";
 import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
